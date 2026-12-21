@@ -1,20 +1,68 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function App() {
+import KarsilamaEkrani from './screens/KarsilamaEkrani';
+import KarakterListesiEkrani from './screens/KarakterListesiEkrani';
+import KarakterDetayEkrani from './screens/KarakterDetayEkrani';
+import TakimimEkrani from './screens/TakimimEkrani';
+
+const AnaStack = createNativeStackNavigator();
+const KarakterStack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+// Karakterler sekmesinin içindeki Stack: Liste -> Detay
+function KarakterlerStack() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <KarakterStack.Navigator>
+      <KarakterStack.Screen
+        name="KarakterListesi"
+        component={KarakterListesiEkrani}
+        options={{ title: 'Karakterler' }}
+      />
+      <KarakterStack.Screen
+        name="KarakterDetay"
+        component={KarakterDetayEkrani}
+        options={{ title: 'Karakter Detayı' }}
+      />
+    </KarakterStack.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+// Alttaki iki sekme: Karakterler ve Takımım
+function AnaSekmeler() {
+  return (
+    <Tab.Navigator screenOptions={{ tabBarActiveTintColor: '#e2a400' }}>
+      <Tab.Screen
+        name="KarakterlerSekmesi"
+        component={KarakterlerStack}
+        options={{
+          title: 'Karakterler',
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => <Ionicons name="people" size={size} color={color} />,
+        }}
+      />
+      <Tab.Screen
+        name="Takimim"
+        component={TakimimEkrani}
+        options={{
+          title: 'Takımım',
+          tabBarIcon: ({ color, size }) => <Ionicons name="shield" size={size} color={color} />,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+// En dış katman: Karşılama ekranı -> Ana sekmeler
+export default function App() {
+  return (
+    <NavigationContainer>
+      <AnaStack.Navigator screenOptions={{ headerShown: false }}>
+        <AnaStack.Screen name="Karsilama" component={KarsilamaEkrani} />
+        <AnaStack.Screen name="Ana" component={AnaSekmeler} />
+      </AnaStack.Navigator>
+    </NavigationContainer>
+  );
+}
