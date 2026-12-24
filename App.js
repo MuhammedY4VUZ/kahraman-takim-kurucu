@@ -7,6 +7,7 @@ import KarsilamaEkrani from './screens/KarsilamaEkrani';
 import KarakterListesiEkrani from './screens/KarakterListesiEkrani';
 import KarakterDetayEkrani from './screens/KarakterDetayEkrani';
 import TakimimEkrani from './screens/TakimimEkrani';
+import { OyunProvider } from './context/OyunContext';
 
 const AnaStack = createNativeStackNavigator();
 const KarakterStack = createNativeStackNavigator();
@@ -58,11 +59,13 @@ function AnaSekmeler() {
 // En dış katman: Karşılama ekranı -> Ana sekmeler
 export default function App() {
   return (
-    <NavigationContainer>
-      <AnaStack.Navigator screenOptions={{ headerShown: false }}>
-        <AnaStack.Screen name="Karsilama" component={KarsilamaEkrani} />
-        <AnaStack.Screen name="Ana" component={AnaSekmeler} />
-      </AnaStack.Navigator>
-    </NavigationContainer>
+    <OyunProvider>
+      <NavigationContainer>
+        <AnaStack.Navigator screenOptions={{ headerShown: false }}>
+          <AnaStack.Screen name="Karsilama" component={KarsilamaEkrani} />
+          <AnaStack.Screen name="Ana" component={AnaSekmeler} />
+        </AnaStack.Navigator>
+      </NavigationContainer>
+    </OyunProvider>
   );
 }
