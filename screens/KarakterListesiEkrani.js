@@ -1,5 +1,6 @@
-import { StyleSheet, View, Text, ActivityIndicator } from 'react-native';
+import { StyleSheet, View, Text, ActivityIndicator, FlatList } from 'react-native';
 import { useOyun } from '../context/OyunContext';
+import KarakterKarti from '../components/KarakterKarti';
 
 export default function KarakterListesiEkrani({ navigation }) {
   const { karakterler, yukleniyor, hata } = useOyun();
@@ -23,23 +24,35 @@ export default function KarakterListesiEkrani({ navigation }) {
     );
   }
 
-  // 3) Veri geldiyse: şimdilik sadece isimler
+  // 3) Veri geldiyse: FlatList ile kartlar
   return (
     <View style={styles.ekran}>
-      <Text style={styles.bilgi}>{karakterler.length} karakter yüklendi</Text>
-      {karakterler.map((k) => (
-        <Text key={k.id} style={styles.isim}>
-          {k.name} - {k.role}
-        </Text>
-      ))}
+      <FlatList
+        data={karakterler}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => (
+          <KarakterKarti
+            karakter={item}
+            takimda={false}
+            onPress={() => navigation.navigate('KarakterDetay', { id: item.id })}
+          />
+        )}
+        contentContainerStyle={styles.liste}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, padding: 20 },
-  ortala: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  bilgi: { fontSize: 16, marginVertical: 10 },
-  hata: { fontSize: 16, color: 'red', textAlign: 'center' },
-  isim: { fontSize: 15, paddingVertical: 6 },
+  ekran: { flex: 1, backgroundColor: '#14213d' },
+  liste: { padding: 20 },
+  ortala: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    backgroundColor: '#14213d',
+  },
+  bilgi: { fontSize: 16, marginTop: 10, color: '#ffffff' },
+  hata: { fontSize: 16, color: '#ef4444', textAlign: 'center' },
 });
