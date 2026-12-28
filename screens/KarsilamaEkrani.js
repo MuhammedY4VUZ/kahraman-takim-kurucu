@@ -1,15 +1,38 @@
-import { StyleSheet, View, Text, Button } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
+import Buton from '../components/Buton';
 
+// Figma'daki Karşılama tasarımı: lacivert zemin, altın daire logo, VEYS yazısı, "Takımını Kur" butonu
 export default function KarsilamaEkrani({ navigation }) {
   return (
     <View style={styles.ekran}>
-      <Text style={styles.baslik}>Kahraman Takım Kurucu</Text>
-      <Button title="Takımını Kur" onPress={() => navigation.navigate('Ana')} />
+      <View style={styles.logo} />
+      <Text style={styles.baslik}>VEYS</Text>
+
+      <View style={styles.butonAlani}>
+        <Buton baslik="Takımını Kur" onPress={() => navigation.navigate('Ana')} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  baslik: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
+  ekran: {
+    flex: 1,
+    backgroundColor: '#14213d',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  logo: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: '#e2a400',
+  },
+  baslik: {
+    color: '#ffffff',
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginTop: 30,
+  },
+  butonAlani: { width: 240, marginTop: 120 },
 });
