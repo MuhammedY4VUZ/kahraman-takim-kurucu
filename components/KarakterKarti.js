@@ -1,12 +1,5 @@
 import { StyleSheet, View, Text, Image, Pressable } from 'react-native';
-
-// Her zorluk seviyesinin etiket rengi
-const zorlukRenkleri = {
-  Kolay: '#22c55e',
-  Orta: '#eab308',
-  Zor: '#f97316',
-  'Çok Zor': '#ef4444',
-};
+import { zorlukRenkleri } from '../constants/renkler';
 
 export default function KarakterKarti({ karakter, takimda, onPress }) {
   const etiketRengi = zorlukRenkleri[karakter.difficulty] || '#8a94a6';

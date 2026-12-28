@@ -1,15 +1,80 @@
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, ScrollView, View, Text, Image } from 'react-native';
+import { useOyun } from '../context/OyunContext';
+import StatBar from '../components/StatBar';
+import { zorlukRenkleri, statBilgileri } from '../constants/renkler';
 
 export default function KarakterDetayEkrani({ route }) {
+  // Bu ekrana params ile SADECE id gelir
   const { id } = route.params;
 
+  // Karakter, daha önce çekilmiş veriden bulunur (yeni istek atılmaz)
+  const { karakterler } = useOyun();
+  const karakter = karakterler.find((k) => k.id === id);
+
+  if (!karakter) {
+    return (
+      <View style={styles.ortala}>
+        <Text style={styles.aciklama}>Karakter bulunamadı.</Text>
+      </View>
+    );
+  }
+
+  const etiketRengi = zorlukRenkleri[karakter.difficulty] || '#8a94a6';
+
   return (
-    <View style={styles.ekran}>
-      <Text>Seçilen karakterin id'si: {id}</Text>
-    </View>
+    <ScrollView style={styles.ekran} contentContainerStyle={styles.icerik}>
+      <Image source={{ uri: karakter.image }} style={styles.gorsel} />
+
+      <Text style={styles.ad}>{karakter.name}</Text>
+
+      <View style={styles.satir}>
+        <Text style={styles.rol}>{karakter.role}</Text>
+        <View style={[styles.etiket, { backgroundColor: etiketRengi }]}>
+          <Text style={styles.etiketYazi}>{karakter.difficulty}</Text>
+        </View>
+      </View>
+
+      <Text style={styles.aciklama}>{karakter.description}</Text>
+
+      <Text style={styles.bolumBaslik}>İstatistikler</Text>
+      {statBilgileri.map((s) => (
+        <StatBar
+          key={s.anahtar}
+          etiket={s.etiket}
+          deger={karakter.stats[s.anahtar]}
+          renk={s.renk}
+        />
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  ekran: { flex: 1, backgroundColor: '#14213d' },
+  icerik: { padding: 20, paddingBottom: 40 },
+  ortala: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#14213d',
+  },
+  gorsel: {
+    width: '100%',
+    height: 220,
+    borderRadius: 16,
+    backgroundColor: '#3a4a6b',
+  },
+  ad: { color: '#ffffff', fontSize: 26, fontWeight: 'bold', marginTop: 18 },
+  satir: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  rol: { color: '#8a94a6', fontSize: 16, marginRight: 10 },
+  etiket: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 11 },
+  etiketYazi: { color: '#ffffff', fontSize: 12, fontWeight: 'bold' },
+  aciklama: { color: '#cbd5e1', fontSize: 15, lineHeight: 22, marginTop: 14 },
+  bolumBaslik: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 24,
+    marginBottom: 14,
+  },
 });
