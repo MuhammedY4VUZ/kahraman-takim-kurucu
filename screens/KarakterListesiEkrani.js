@@ -13,7 +13,7 @@ import { useOyun } from '../context/OyunContext';
 import KarakterKarti from '../components/KarakterKarti';
 
 export default function KarakterListesiEkrani({ navigation }) {
-  const { karakterler, yukleniyor, hata } = useOyun();
+  const { karakterler, yukleniyor, hata, takimdaMi } = useOyun();
 
   // Arama kutusu ve seçili rol butonu için iki state
   const [arama, setArama] = useState('');
@@ -85,7 +85,7 @@ export default function KarakterListesiEkrani({ navigation }) {
         renderItem={({ item }) => (
           <KarakterKarti
             karakter={item}
-            takimda={false}
+            takimda={takimdaMi(item.id)}
             onPress={() => navigation.navigate('KarakterDetay', { id: item.id })}
           />
         )}
