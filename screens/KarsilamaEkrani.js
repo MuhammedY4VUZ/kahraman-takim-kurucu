@@ -5,7 +5,7 @@
 // "Takımını Kur" butonu. Butona basınca alt sekmeli kısma ("Ana") geçilir.
 // =====================================================================
 
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text, Image } from 'react-native';
 import Buton from '../components/Buton'; // kendi Buton componentimiz
 import { renkler } from '../constants/renkler';
 
@@ -14,8 +14,9 @@ import { renkler } from '../constants/renkler';
 export default function KarsilamaEkrani({ navigation }) {
   return (
     <View style={styles.ekran}>
-      {/* Logo: genişliği ve yüksekliği eşit, borderRadius yarısı kadar -> tam daire */}
-      <View style={styles.logo} />
+      {/* Logo: assets klasöründeki resim. Projenin içindeki bir resim require(...) ile verilir
+          (internetteki resim olsaydı source={{ uri: adres }} kullanırdık). */}
+      <Image source={require('../assets/logo.png')} style={styles.logo} />
       <Text style={styles.baslik}>VEYS</Text>
 
       <View style={styles.butonAlani}>
@@ -36,8 +37,6 @@ const styles = StyleSheet.create({
   logo: {
     width: 160,
     height: 160,
-    borderRadius: 80, // 160'ın yarısı -> daire
-    backgroundColor: renkler.vurgu,
   },
   baslik: {
     color: renkler.yazi,
