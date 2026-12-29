@@ -1,6 +1,7 @@
 import { StyleSheet, ScrollView, View, Text, Image } from 'react-native';
-import { useOyun } from '../context/OyunContext';
+import { useOyun, TAKIM_KAPASITESI } from '../context/OyunContext';
 import StatBar from '../components/StatBar';
+import Buton from '../components/Buton';
 import { zorlukRenkleri, statBilgileri } from '../constants/renkler';
 
 export default function KarakterDetayEkrani({ route }) {
@@ -8,7 +9,7 @@ export default function KarakterDetayEkrani({ route }) {
   const { id } = route.params;
 
   // Karakter, daha önce çekilmiş veriden bulunur (yeni istek atılmaz)
-  const { karakterler } = useOyun();
+  const { karakterler, takimdaMi, takimDoluMu, takimaEkle, takimdanCikar } = useOyun();
   const karakter = karakterler.find((k) => k.id === id);
 
   if (!karakter) {
@@ -20,6 +21,8 @@ export default function KarakterDetayEkrani({ route }) {
   }
 
   const etiketRengi = zorlukRenkleri[karakter.difficulty] || '#8a94a6';
+  const takimda = takimdaMi(karakter.id);
+  const dolu = takimDoluMu();
 
   return (
     <ScrollView style={styles.ekran} contentContainerStyle={styles.icerik}>
@@ -45,6 +48,23 @@ export default function KarakterDetayEkrani({ route }) {
           renk={s.renk}
         />
       ))}
+
+      {/* Takıma Ekle / Çıkar: takımdaysa "Çıkar", değilse "Ekle". Takım doluysa Ekle butonu pasif. */}
+      <View style={styles.butonAlani}>
+        {takimda ? (
+          <Buton
+            baslik="Takımdan Çıkar"
+            tur="tehlike"
+            onPress={() => takimdanCikar(karakter.id)}
+          />
+        ) : (
+          <Buton
+            baslik={dolu ? `Takım Dolu (${TAKIM_KAPASITESI}/${TAKIM_KAPASITESI})` : 'Takıma Ekle'}
+            pasif={dolu}
+            onPress={() => takimaEkle(karakter.id)}
+          />
+        )}
+      </View>
     </ScrollView>
   );
 }
@@ -70,6 +90,7 @@ const styles = StyleSheet.create({
   etiket: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 11 },
   etiketYazi: { color: '#ffffff', fontSize: 12, fontWeight: 'bold' },
   aciklama: { color: '#cbd5e1', fontSize: 15, lineHeight: 22, marginTop: 14 },
+  butonAlani: { marginTop: 16 },
   bolumBaslik: {
     color: '#ffffff',
     fontSize: 18,
