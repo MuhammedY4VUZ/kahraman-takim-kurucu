@@ -1,5 +1,6 @@
 import { StyleSheet, View, Text } from 'react-native';
 import Buton from '../components/Buton';
+import { renkler } from '../constants/renkler';
 
 // Figma'daki Karşılama tasarımı: lacivert zemin, altın daire logo, VEYS yazısı, "Takımını Kur" butonu
 export default function KarsilamaEkrani({ navigation }) {
@@ -18,7 +19,7 @@ export default function KarsilamaEkrani({ navigation }) {
 const styles = StyleSheet.create({
   ekran: {
     flex: 1,
-    backgroundColor: '#14213d',
+    backgroundColor: renkler.zemin,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -26,10 +27,10 @@ const styles = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: '#e2a400',
+    backgroundColor: renkler.vurgu,
   },
   baslik: {
-    color: '#ffffff',
+    color: renkler.yazi,
     fontSize: 28,
     fontWeight: 'bold',
     marginTop: 30,

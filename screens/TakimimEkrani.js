@@ -1,6 +1,7 @@
 import { StyleSheet, View, Text, Image, FlatList, Pressable } from 'react-native';
 import { useOyun, TAKIM_KAPASITESI, AGIRLIKLI_STAT } from '../context/OyunContext';
 import Buton from '../components/Buton';
+import { renkler } from '../constants/renkler';
 
 export default function TakimimEkrani({ navigation }) {
   const { takimKarakterleri, takimPuani, takimdanCikar } = useOyun();
@@ -81,43 +82,43 @@ export default function TakimimEkrani({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, backgroundColor: '#14213d' },
+  ekran: { flex: 1, backgroundColor: renkler.zemin },
   puanKarti: {
-    backgroundColor: '#1e2d4f',
+    backgroundColor: renkler.kart,
     margin: 20,
     marginBottom: 8,
     padding: 20,
     borderRadius: 16,
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#e2a400',
+    borderColor: renkler.koyuVurgu,
   },
-  puanBaslik: { color: '#8a94a6', fontSize: 14, fontWeight: 'bold' },
-  puan: { color: '#e2a400', fontSize: 44, fontWeight: 'bold', marginVertical: 4 },
-  puanAciklama: { color: '#8a94a6', fontSize: 12 },
-  kapasite: { color: '#ffffff', fontSize: 14, fontWeight: 'bold', marginTop: 10 },
+  puanBaslik: { color: renkler.ikincilYazi, fontSize: 14, fontWeight: 'bold' },
+  puan: { color: renkler.vurgu, fontSize: 44, fontWeight: 'bold', marginVertical: 4 },
+  puanAciklama: { color: renkler.ikincilYazi, fontSize: 12 },
+  kapasite: { color: renkler.yazi, fontSize: 14, fontWeight: 'bold', marginTop: 10 },
   liste: { paddingHorizontal: 20, paddingBottom: 20 },
   satir: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1e2d4f',
+    backgroundColor: renkler.kart,
     borderRadius: 14,
     padding: 10,
     marginTop: 12,
   },
   satirBilgi: { flex: 1, flexDirection: 'row', alignItems: 'center' },
-  gorsel: { width: 56, height: 56, borderRadius: 10, backgroundColor: '#3a4a6b' },
+  gorsel: { width: 56, height: 56, borderRadius: 10, backgroundColor: renkler.bosGorsel },
   yazilar: { flex: 1, marginLeft: 12, marginRight: 8 },
-  ad: { color: '#ffffff', fontSize: 15, fontWeight: 'bold' },
-  rol: { color: '#8a94a6', fontSize: 13, marginTop: 2 },
+  ad: { color: renkler.yazi, fontSize: 15, fontWeight: 'bold' },
+  rol: { color: renkler.ikincilYazi, fontSize: 13, marginTop: 2 },
   bosEkran: {
     flex: 1,
-    backgroundColor: '#14213d',
+    backgroundColor: renkler.zemin,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 30,
   },
-  bosBaslik: { color: '#ffffff', fontSize: 22, fontWeight: 'bold' },
-  bosYazi: { color: '#8a94a6', fontSize: 15, textAlign: 'center', marginTop: 10 },
+  bosBaslik: { color: renkler.yazi, fontSize: 22, fontWeight: 'bold' },
+  bosYazi: { color: renkler.ikincilYazi, fontSize: 15, textAlign: 'center', marginTop: 10 },
   bosButon: { width: 220, marginTop: 24 },
 });

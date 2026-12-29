@@ -1,4 +1,5 @@
 import { StyleSheet, View, Text } from 'react-native';
+import { renkler } from '../constants/renkler';
 
 // Renkli stat barı: iç içe iki kutu (Ek Etkinlik'teki ilerleme çubuğu gibi).
 // Dıştaki gri kutu tam genişlik, içteki renkli kutunun genişliği statın yüzdesi kadar.
@@ -22,8 +23,8 @@ export default function StatBar({ etiket, deger, renk, enFazla = 100 }) {
 const styles = StyleSheet.create({
   kapsayici: { marginBottom: 14 },
   ustSatir: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
-  etiket: { color: '#ffffff', fontSize: 14, fontWeight: 'bold' },
+  etiket: { color: renkler.yazi, fontSize: 14, fontWeight: 'bold' },
   deger: { fontSize: 14, fontWeight: 'bold' },
-  cubukDis: { height: 12, backgroundColor: '#2a3a5c', borderRadius: 6 },
+  cubukDis: { height: 12, backgroundColor: renkler.barZemin, borderRadius: 6 },
   cubukIc: { height: 12, borderRadius: 6 },
 });

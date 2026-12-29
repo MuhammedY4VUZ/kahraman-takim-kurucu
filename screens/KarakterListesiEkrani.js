@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useOyun } from '../context/OyunContext';
 import KarakterKarti from '../components/KarakterKarti';
+import { renkler } from '../constants/renkler';
 
 export default function KarakterListesiEkrani({ navigation }) {
   const { karakterler, yukleniyor, hata, takimdaMi } = useOyun();
@@ -33,7 +34,7 @@ export default function KarakterListesiEkrani({ navigation }) {
   if (yukleniyor) {
     return (
       <View style={styles.ortala}>
-        <ActivityIndicator size="large" color="#e2a400" />
+        <ActivityIndicator size="large" color={renkler.vurgu} />
         <Text style={styles.bilgi}>Yükleniyor...</Text>
       </View>
     );
@@ -55,7 +56,7 @@ export default function KarakterListesiEkrani({ navigation }) {
         value={arama}
         onChangeText={setArama}
         placeholder="Karakter ara..."
-        placeholderTextColor="#8a94a6"
+        placeholderTextColor={renkler.ikincilYazi}
         style={styles.arama}
       />
 
@@ -97,10 +98,10 @@ export default function KarakterListesiEkrani({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, backgroundColor: '#14213d' },
+  ekran: { flex: 1, backgroundColor: renkler.zemin },
   arama: {
-    backgroundColor: '#1e2d4f',
-    color: '#ffffff',
+    backgroundColor: renkler.kart,
+    color: renkler.yazi,
     fontSize: 15,
     height: 44,
     borderRadius: 12,
@@ -110,24 +111,24 @@ const styles = StyleSheet.create({
   },
   roller: { paddingHorizontal: 20, paddingVertical: 14 },
   rol: {
-    backgroundColor: '#1e2d4f',
+    backgroundColor: renkler.kart,
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 16,
     marginRight: 8,
   },
-  seciliRol: { backgroundColor: '#e2a400' },
-  rolYazi: { color: '#ffffff', fontSize: 13, fontWeight: 'bold' },
-  seciliRolYazi: { color: '#14213d' },
+  seciliRol: { backgroundColor: renkler.vurgu },
+  rolYazi: { color: renkler.yazi, fontSize: 13, fontWeight: 'bold' },
+  seciliRolYazi: { color: renkler.zemin },
   liste: { paddingHorizontal: 20, paddingBottom: 20 },
-  bos: { color: '#8a94a6', textAlign: 'center', marginTop: 30, fontSize: 15 },
+  bos: { color: renkler.ikincilYazi, textAlign: 'center', marginTop: 30, fontSize: 15 },
   ortala: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
-    backgroundColor: '#14213d',
+    backgroundColor: renkler.zemin,
   },
-  bilgi: { fontSize: 16, marginTop: 10, color: '#ffffff' },
-  hata: { fontSize: 16, color: '#ef4444', textAlign: 'center' },
+  bilgi: { fontSize: 16, marginTop: 10, color: renkler.yazi },
+  hata: { fontSize: 16, color: renkler.tehlike, textAlign: 'center' },
 });

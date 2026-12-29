@@ -1,7 +1,29 @@
-// Uygulamada birden fazla dosyada kullanılan renkler tek yerde durur.
+// Uygulamadaki bütün renkler tek yerde durur.
 // Bir rengi değiştirmek için sadece burayı değiştirmek yeter.
 
-// Zorluk etiketlerinin renkleri (kartta ve detay ekranında kullanılıyor)
+// --- ARAYÜZ PALETİ: Adobe Color "Navy Gold" (Max Rushent) ---
+// #1F3646 · #D29427 · #E3B940 · #FFFFFF · #151E23
+export const renkler = {
+  zemin: '#151E23', // ekranların arka planı (paletin en koyu rengi)
+  kart: '#1F3646', // kartlar, arama kutusu, rol butonları, başlık ve sekme çubuğu
+  vurgu: '#E3B940', // butonlar, seçili rol/sekme, logo
+  koyuVurgu: '#D29427', // "Takımda" işareti, takım puanı
+  yazi: '#FFFFFF', // ana yazılar
+
+  // Paletteki beyazın şeffaf tonları (yeni renk değil, beyazın soluk halleri)
+  ikincilYazi: 'rgba(255, 255, 255, 0.6)', // rol, açıklama gibi ikincil yazılar
+  acikYazi: 'rgba(255, 255, 255, 0.85)', // uzun açıklama metni
+  bosGorsel: 'rgba(255, 255, 255, 0.08)', // resim yüklenemeyince görünen kutu
+  barZemin: 'rgba(255, 255, 255, 0.12)', // stat barlarının boş kısmı
+  pasif: 'rgba(255, 255, 255, 0.15)', // pasif (basılamayan) buton
+
+  // Anlamı olan renk: paletten bağımsız
+  tehlike: '#EF4444', // "Çıkar" butonu ve hata mesajı
+};
+
+// --- ANLAMI OLAN RENKLER (paletten bağımsız, sabit) ---
+
+// Zorluk etiketlerinin renkleri: yeşil kolay, kırmızı çok zor
 export const zorlukRenkleri = {
   Kolay: '#22c55e',
   Orta: '#eab308',

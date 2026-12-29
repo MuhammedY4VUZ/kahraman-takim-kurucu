@@ -2,7 +2,7 @@ import { StyleSheet, ScrollView, View, Text, Image } from 'react-native';
 import { useOyun, TAKIM_KAPASITESI } from '../context/OyunContext';
 import StatBar from '../components/StatBar';
 import Buton from '../components/Buton';
-import { zorlukRenkleri, statBilgileri } from '../constants/renkler';
+import { renkler, zorlukRenkleri, statBilgileri } from '../constants/renkler';
 
 export default function KarakterDetayEkrani({ route }) {
   // Bu ekrana params ile SADECE id gelir
@@ -20,7 +20,7 @@ export default function KarakterDetayEkrani({ route }) {
     );
   }
 
-  const etiketRengi = zorlukRenkleri[karakter.difficulty] || '#8a94a6';
+  const etiketRengi = zorlukRenkleri[karakter.difficulty] || renkler.ikincilYazi;
   const takimda = takimdaMi(karakter.id);
   const dolu = takimDoluMu();
 
@@ -70,29 +70,29 @@ export default function KarakterDetayEkrani({ route }) {
 }
 
 const styles = StyleSheet.create({
-  ekran: { flex: 1, backgroundColor: '#14213d' },
+  ekran: { flex: 1, backgroundColor: renkler.zemin },
   icerik: { padding: 20, paddingBottom: 40 },
   ortala: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#14213d',
+    backgroundColor: renkler.zemin,
   },
   gorsel: {
     width: '100%',
     height: 220,
     borderRadius: 16,
-    backgroundColor: '#3a4a6b',
+    backgroundColor: renkler.bosGorsel,
   },
-  ad: { color: '#ffffff', fontSize: 26, fontWeight: 'bold', marginTop: 18 },
+  ad: { color: renkler.yazi, fontSize: 26, fontWeight: 'bold', marginTop: 18 },
   satir: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
-  rol: { color: '#8a94a6', fontSize: 16, marginRight: 10 },
+  rol: { color: renkler.ikincilYazi, fontSize: 16, marginRight: 10 },
   etiket: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 11 },
-  etiketYazi: { color: '#ffffff', fontSize: 12, fontWeight: 'bold' },
-  aciklama: { color: '#cbd5e1', fontSize: 15, lineHeight: 22, marginTop: 14 },
+  etiketYazi: { color: renkler.yazi, fontSize: 12, fontWeight: 'bold' },
+  aciklama: { color: renkler.acikYazi, fontSize: 15, lineHeight: 22, marginTop: 14 },
   butonAlani: { marginTop: 16 },
   bolumBaslik: {
-    color: '#ffffff',
+    color: renkler.yazi,
     fontSize: 18,
     fontWeight: 'bold',
     marginTop: 24,

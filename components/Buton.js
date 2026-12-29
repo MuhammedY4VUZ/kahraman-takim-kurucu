@@ -1,4 +1,5 @@
 import { Pressable, Text, StyleSheet } from 'react-native';
+import { renkler } from '../constants/renkler';
 
 // Uygulamadaki bütün butonlar bu componentle yapılır.
 // baslik: butonun yazısı
@@ -35,7 +36,7 @@ export default function Buton({ baslik, onPress, pasif = false, tur = 'ana', kuc
 
 const styles = StyleSheet.create({
   buton: {
-    backgroundColor: '#e2a400',
+    backgroundColor: renkler.vurgu,
     height: 52,
     borderRadius: 14,
     justifyContent: 'center',
@@ -43,11 +44,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   kucukButon: { height: 34, borderRadius: 10, paddingHorizontal: 14 },
-  tehlike: { backgroundColor: '#ef4444' },
-  pasif: { backgroundColor: '#4a5568' },
+  tehlike: { backgroundColor: renkler.tehlike },
+  pasif: { backgroundColor: renkler.pasif },
   basili: { opacity: 0.8 },
-  yazi: { color: '#14213d', fontSize: 18, fontWeight: 'bold' },
+  yazi: { color: renkler.zemin, fontSize: 18, fontWeight: 'bold' },
   kucukYazi: { fontSize: 14 },
-  tehlikeYazi: { color: '#ffffff' },
-  pasifYazi: { color: '#cbd5e1' },
+  tehlikeYazi: { color: renkler.yazi },
+  pasifYazi: { color: renkler.acikYazi },
 });

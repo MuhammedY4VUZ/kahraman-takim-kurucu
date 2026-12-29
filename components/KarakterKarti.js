@@ -1,8 +1,8 @@
 import { StyleSheet, View, Text, Image, Pressable } from 'react-native';
-import { zorlukRenkleri } from '../constants/renkler';
+import { renkler, zorlukRenkleri } from '../constants/renkler';
 
 export default function KarakterKarti({ karakter, takimda, onPress }) {
-  const etiketRengi = zorlukRenkleri[karakter.difficulty] || '#8a94a6';
+  const etiketRengi = zorlukRenkleri[karakter.difficulty] || renkler.ikincilYazi;
 
   return (
     <Pressable style={styles.kart} onPress={onPress}>
@@ -29,17 +29,17 @@ export default function KarakterKarti({ karakter, takimda, onPress }) {
 const styles = StyleSheet.create({
   kart: {
     flexDirection: 'row',
-    backgroundColor: '#1e2d4f',
+    backgroundColor: renkler.kart,
     borderRadius: 14,
     padding: 12,
     marginBottom: 12,
   },
-  gorsel: { width: 76, height: 76, borderRadius: 10, backgroundColor: '#3a4a6b' },
+  gorsel: { width: 76, height: 76, borderRadius: 10, backgroundColor: renkler.bosGorsel },
   bilgi: { flex: 1, marginLeft: 12, justifyContent: 'center' },
   ustSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  ad: { color: '#ffffff', fontSize: 16, fontWeight: 'bold', flexShrink: 1 },
-  takimda: { color: '#e2a400', fontSize: 12, fontWeight: 'bold', marginLeft: 8 },
-  rol: { color: '#8a94a6', fontSize: 13, marginTop: 2 },
+  ad: { color: renkler.yazi, fontSize: 16, fontWeight: 'bold', flexShrink: 1 },
+  takimda: { color: renkler.koyuVurgu, fontSize: 12, fontWeight: 'bold', marginLeft: 8 },
+  rol: { color: renkler.ikincilYazi, fontSize: 13, marginTop: 2 },
   etiket: {
     alignSelf: 'flex-start',
     paddingHorizontal: 10,
@@ -47,5 +47,5 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     marginTop: 6,
   },
-  etiketYazi: { color: '#ffffff', fontSize: 11, fontWeight: 'bold' },
+  etiketYazi: { color: renkler.yazi, fontSize: 11, fontWeight: 'bold' },
 });
