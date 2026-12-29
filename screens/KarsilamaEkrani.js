@@ -1,15 +1,25 @@
+// =====================================================================
+// screens/KarsilamaEkrani.js: Açılış ekranı
+// =====================================================================
+// Figma'daki Karşılama tasarımı: koyu zemin, altın daire logo, VEYS yazısı,
+// "Takımını Kur" butonu. Butona basınca alt sekmeli kısma ("Ana") geçilir.
+// =====================================================================
+
 import { StyleSheet, View, Text } from 'react-native';
-import Buton from '../components/Buton';
+import Buton from '../components/Buton'; // kendi Buton componentimiz
 import { renkler } from '../constants/renkler';
 
-// Figma'daki Karşılama tasarımı: lacivert zemin, altın daire logo, VEYS yazısı, "Takımını Kur" butonu
+// { navigation }: Stack içindeki her ekrana React Navigation otomatik olarak verir.
+// Ekranlar arası geçiş bununla yapılır.
 export default function KarsilamaEkrani({ navigation }) {
   return (
     <View style={styles.ekran}>
+      {/* Logo: genişliği ve yüksekliği eşit, borderRadius yarısı kadar -> tam daire */}
       <View style={styles.logo} />
       <Text style={styles.baslik}>VEYS</Text>
 
       <View style={styles.butonAlani}>
+        {/* navigate('Ana'): App.js'te name="Ana" olan ekrana (alt sekmeler) git */}
         <Buton baslik="Takımını Kur" onPress={() => navigation.navigate('Ana')} />
       </View>
     </View>
@@ -18,22 +28,22 @@ export default function KarsilamaEkrani({ navigation }) {
 
 const styles = StyleSheet.create({
   ekran: {
-    flex: 1,
+    flex: 1, // bütün ekranı kapla
     backgroundColor: renkler.zemin,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: 'center', // içeriği dikeyde ortala
+    alignItems: 'center', // içeriği yatayda ortala
   },
   logo: {
     width: 160,
     height: 160,
-    borderRadius: 80,
+    borderRadius: 80, // 160'ın yarısı -> daire
     backgroundColor: renkler.vurgu,
   },
   baslik: {
     color: renkler.yazi,
     fontSize: 28,
     fontWeight: 'bold',
-    marginTop: 30,
+    marginTop: 30, // logoyla arasında boşluk
   },
-  butonAlani: { width: 240, marginTop: 120 },
+  butonAlani: { width: 240, marginTop: 120 }, // butonun genişliği ve yukarıdan boşluğu
 });

@@ -1,32 +1,50 @@
+// =====================================================================
+// screens/KarakterListesiEkrani.js: Karakter listesi
+// =====================================================================
+// Hocanın istedikleri:
+//   - Çekilen veri FlatList ile listelenir (kart: görsel, ad, rol, renkli zorluk)
+//   - TextInput ile arama + rol butonlarıyla (Pressable) filtreleme BİRLİKTE çalışır
+//   - Takımdaki karakterlerde "Takımda" işareti görünür
+//   - Karta basınca detaya SADECE id gönderilir
+// =====================================================================
+
 import { useState } from 'react';
 import {
   StyleSheet,
   View,
   Text,
-  TextInput,
-  Pressable,
-  ScrollView,
-  ActivityIndicator,
-  FlatList,
+  TextInput, // arama kutusu (6. hafta)
+  Pressable, // rol butonları (6. hafta)
+  ScrollView, // rol butonlarını yana kaydırmak için
+  ActivityIndicator, // dönen "yükleniyor" simgesi
+  FlatList, // liste (7. hafta)
 } from 'react-native';
 import { useOyun } from '../context/OyunContext';
 import KarakterKarti from '../components/KarakterKarti';
 import { renkler } from '../constants/renkler';
 
 export default function KarakterListesiEkrani({ navigation }) {
+  // Context'ten (ortak depodan) ihtiyacımız olanları alıyoruz (destructuring)
   const { karakterler, yukleniyor, hata, takimdaMi } = useOyun();
 
   // Arama kutusu ve seçili rol butonu için iki state
-  const [arama, setArama] = useState('');
-  const [seciliRol, setSeciliRol] = useState('Tümü');
+  const [arama, setArama] = useState(''); // kutuya yazılan metin (başta boş)
+  const [seciliRol, setSeciliRol] = useState('Tümü'); // seçili rol (başta Tümü)
 
-  // Rol butonları veriden üretilir: "Tümü" + her rolden bir tane (Set tekrarları siler)
+  // Rol butonları veriden üretilir: "Tümü" + her rolden bir tane.
+  // map ile bütün rolleri al -> new Set ile tekrarları sil -> ... ile diziye aç
+  // Sonuç: ['Tümü', 'Tank', 'Suikastçı', 'Büyücü', 'Destek', 'Dövüşçü', 'Savaşçı']
   const roller = ['Tümü', ...new Set(karakterler.map((k) => k.role))];
 
-  // Arama ve rol filtresi BİRLİKTE çalışır (7. hafta envanter örneğindeki gibi)
+  // ARAMA + ROL FİLTRESİ BİRLİKTE (7. hafta envanter örneğindeki gibi)
+  // sonuclar bir state değil; her yeniden çizimde arama ve seciliRol'den yeniden hesaplanır.
   const sonuclar = karakterler.filter((k) => {
+    // "Tümü" seçiliyse her karakter uyar, değilse sadece o roldekiler
     const rolUyuyor = seciliRol === 'Tümü' || k.role === seciliRol;
+    // toLowerCase: büyük/küçük harf fark etmesin ("lyra" yazınca "Lyra" bulunsun)
+    // includes: adın içinde aranan parça geçiyor mu? (kutu boşsa her ad uyar)
     const adUyuyor = k.name.toLowerCase().includes(arama.toLowerCase());
+    // && : karakter İKİ koşula da uymalı. İki filtrenin birlikte çalışmasını sağlayan satır bu.
     return rolUyuyor && adUyuyor;
   });
 
@@ -40,7 +58,7 @@ export default function KarakterListesiEkrani({ navigation }) {
     );
   }
 
-  // 2) Hata olduysa: hata mesajı
+  // 2) Hata olduysa: hata mesajı (OyunContext'teki catch bu mesajı koyuyor)
   if (hata) {
     return (
       <View style={styles.ortala}>
@@ -52,6 +70,7 @@ export default function KarakterListesiEkrani({ navigation }) {
   // 3) Veri geldiyse: arama kutusu + rol butonları + FlatList
   return (
     <View style={styles.ekran}>
+      {/* value + onChangeText: kutudaki yazı "arama" state'inde tutulur, her harfte güncellenir */}
       <TextInput
         value={arama}
         onChangeText={setArama}
@@ -61,15 +80,18 @@ export default function KarakterListesiEkrani({ navigation }) {
       />
 
       <View>
+        {/* horizontal: yana kaydırılabilir. 7 rol ekrana sığmadığı için. */}
         <ScrollView
           horizontal
-          showsHorizontalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false} // alttaki kaydırma çubuğu görünmesin
           contentContainerStyle={styles.roller}
         >
+          {/* Rol sayısı az ve sabit olduğu için FlatList'e gerek yok, map yeterli */}
           {roller.map((rol) => (
             <Pressable
-              key={rol}
-              onPress={() => setSeciliRol(rol)}
+              key={rol} // map ile basılan her elemanın benzersiz bir key'i olmalı
+              onPress={() => setSeciliRol(rol)} // basılınca bu rolü seç
+              // seçili rol ise ikinci stil (altın arka plan) de eklenir
               style={[styles.rol, seciliRol === rol && styles.seciliRol]}
             >
               <Text style={[styles.rolYazi, seciliRol === rol && styles.seciliRolYazi]}>
@@ -80,17 +102,22 @@ export default function KarakterListesiEkrani({ navigation }) {
         </ScrollView>
       </View>
 
+      {/* FlatList'in 3 zorunlu özelliği: data, keyExtractor, renderItem */}
       <FlatList
-        data={sonuclar}
+        data={sonuclar} // filtrelenmiş liste
+        // keyExtractor: her karta benzersiz anahtar. id sayı olduğu için String() ile metne çeviriyoruz.
         keyExtractor={(item) => String(item.id)}
+        // renderItem: listedeki her eleman için ne çizilecek -> bizim KarakterKarti componentimiz
         renderItem={({ item }) => (
           <KarakterKarti
             karakter={item}
-            takimda={takimdaMi(item.id)}
+            takimda={takimdaMi(item.id)} // takımdaysa kartta "✓ Takımda" yazar
+            // Detaya SADECE id gönderiliyor (hocanın şartı). Detay karakteri kendisi bulur.
             onPress={() => navigation.navigate('KarakterDetay', { id: item.id })}
           />
         )}
         contentContainerStyle={styles.liste}
+        // Liste boşsa (aramaya uyan karakter yoksa) gösterilecek yazı
         ListEmptyComponent={<Text style={styles.bos}>Aradığın karakter bulunamadı.</Text>}
       />
     </View>
@@ -115,11 +142,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 16,
-    marginRight: 8,
+    marginRight: 8, // butonlar arasında boşluk
   },
-  seciliRol: { backgroundColor: renkler.vurgu },
+  seciliRol: { backgroundColor: renkler.vurgu }, // seçili rol altın
   rolYazi: { color: renkler.yazi, fontSize: 13, fontWeight: 'bold' },
-  seciliRolYazi: { color: renkler.zemin },
+  seciliRolYazi: { color: renkler.zemin }, // altın üstünde koyu yazı
   liste: { paddingHorizontal: 20, paddingBottom: 20 },
   bos: { color: renkler.ikincilYazi, textAlign: 'center', marginTop: 30, fontSize: 15 },
   ortala: {

@@ -1,5 +1,11 @@
-// Uygulamadaki bütün renkler tek yerde durur.
-// Bir rengi değiştirmek için sadece burayı değiştirmek yeter.
+// =====================================================================
+// constants/renkler.js: Uygulamadaki BÜTÜN renkler tek yerde
+// =====================================================================
+// Neden? Aynı renk birçok dosyada kullanılıyor. Renk kodunu her yere ayrı ayrı yazsaydık,
+// değiştirmek için bütün dosyaları tek tek düzeltmemiz gerekirdi. Burada tek satırı
+// değiştirince bütün uygulama güncellenir (hocanın 9. hafta Colors.ts örneğindeki gibi).
+// "export const" -> diğer dosyalar import { renkler } from '../constants/renkler' ile kullanır.
+// =====================================================================
 
 // --- ARAYÜZ PALETİ: Adobe Color "Navy Gold" (Max Rushent) ---
 // #1F3646 · #D29427 · #E3B940 · #FFFFFF · #151E23
